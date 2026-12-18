@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DisputeKit</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>Turn your shipping proof into a dispute letter that gets read</h1><p>For Mercari, Depop and eBay sellers who ship cards, clothes and electronics. Upload your photos, tracking and chat log, and get a structured, platform-specific dispute letter with a timeline and evidence checklist. We&#x27;re launching soon. Join the waitlist to get early access.</p><ul><li>Upload listing photos, packing photos, tracking number and chat log, and get a clear dispute or appeal letter written for the platform you&#x27;re selling on</li><li>Get a timeline, an evidence checklist and a tracking-status summary, all bundled into a PDF packet you can submit or keep on file</li><li>Use the pre-shipment checklist to capture proof before something goes wrong, so you aren&#x27;t scrambling after a buyer claims &#x27;item not received&#x27;</li></ul>
+<p><b>Planned pricing: your first letter is free, then $3 per dispute packet or $8/month for unlimited. Not live yet, and nothing is charged by joining the waitlist. We can&#x27;t guarantee any dispute outcome, since platforms make the final call.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/disputekit",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/disputekit",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
