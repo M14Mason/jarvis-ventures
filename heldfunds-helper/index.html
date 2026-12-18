@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HeldFunds Helper</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>Locked out of Mercari or Depop with money stuck? Get a clear plan to appeal and escalate.</h1><p>We&#x27;re launching soon. A guided wizard that turns your ban details into a tailored appeal email and a step-by-step escalation plan, so you know what to do next instead of waiting on silent support.</p><ul><li>Answer a few questions about your platform, ban reason, balance, and dates, and get an appeal email written for your situation.</li><li>Get escalation steps: payment-provider contacts, consumer-protection complaint templates, and chargeback timing to know your options.</li><li>Track your case with a log and follow-up schedule with reminders, so nothing slips while you wait. We can&#x27;t guarantee a result or release of funds.</li></ul>
+<p><b>Free basic template. Planned pricing: $9 one-time for a personalized escalation pack, or $4/mo for case tracking and reminders. Not legal advice, and not affiliated with Mercari or Depop.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist for early access</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/heldfunds-helper",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/heldfunds-helper",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
