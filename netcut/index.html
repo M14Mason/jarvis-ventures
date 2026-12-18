@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>NetCut</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>Know what you&#x27;ll actually keep before you list</h1><p>Enter your item cost, sale price and weight. See net profit, margin and ROI side by side on Mercari, Depop, eBay, Vinted and Poshmark, with fees, payment processing, shipping and boosting included. We&#x27;re launching soon. Join the waitlist for early access.</p><ul><li>Compare take-home profit across five platforms in one view, with selling fees, processing fees, shipping estimates and boosting costs all counted</li><li>See the best platform for each item and the break-even price you need to hit</li><li>Share a result link with a buyer or fellow reseller. Fee tables live in an easily updated file, so we can keep up when platforms change their rates</li></ul>
+<p><b>Free basic calculator planned. Optional Pro tier planned at about $5/mo for saved inventory and CSV export. Nothing to pay today.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/netcut",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/netcut",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
