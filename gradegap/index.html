@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GradeGap</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>See exactly what your grade is, and what it takes to raise it</h1><p>A free grade calculator and missing-assignment tracker for high school and college students (and their parents). Launching soon. Join the waitlist to get early access.</p><ul><li>Enter or paste your grades and weights to see your current grade and the score you need on the final to hit your target.</li><li>Use what-if mode to see how each missing assignment changes your grade, so you know what to turn in first.</li><li>Export due-date reminders as an ICS file for your calendar. No login required, and your grade data stays in your browser.</li></ul>
+<p><b>Core tool will be free (ad-supported). Planned optional $3/month plan for reminders and multi-course sync, plus a school-year pass. Pricing is not final.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/gradegap",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/gradegap",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
