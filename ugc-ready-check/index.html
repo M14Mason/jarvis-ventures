@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>UGC Ready Check</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>Find out if you&#x27;re ready to apply to Roblox UGC before you get rejected</h1><p>A free checklist and readiness score for aspiring Roblox UGC, avatar, and accessory creators. See what&#x27;s missing from your account, portfolio, and item specs, then get clear next steps. Launching soon. Join the waitlist for early access.</p><ul><li>Answer questions about account age, verification, portfolio, and item specs (poly count, texture size, naming) and get a readiness score</li><li>Get a prioritized list of next steps so you know what to fix first, instead of guessing why applications get rejected</li><li>Optional $5 AI portfolio review with written feedback on your portfolio description (planned, and we&#x27;ll ask for your input on it first)</li></ul>
+<p><b>Free basic checklist. Optional AI portfolio review planned at $5. You won&#x27;t be charged anything to join the waitlist.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/ugc-ready-check",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/ugc-ready-check",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
