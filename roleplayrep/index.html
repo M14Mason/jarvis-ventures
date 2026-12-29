@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RoleplayRep</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0d12;color:#eef;display:grid;place-items:center;
+min-height:100vh}main{max-width:640px;padding:32px}h1{font-size:2.4rem;margin:0 0 12px}p{color:#aab}
+li{margin:8px 0}form{display:flex;gap:8px;margin-top:24px}input{flex:1;padding:12px;border-radius:10px;border:1px
+solid #334;background:#12151c;color:#fff}button{padding:12px 18px;border:0;border-radius:10px;background:#7aa2ff;
+color:#000;font-weight:600}small{color:#778}</style></head><body><main>
+<h1>Practice DECA roleplays and see which PIs you missed</h1><p>RoleplayRep is an AI practice judge for DECA competitors and advisors. Get an original scenario, respond by typing or speaking, and receive PI-by-PI scoring and feedback. Launching soon. Join the waitlist for early access.</p><ul><li>Original roleplay scenarios by event and cluster, each with 4-5 performance indicators, plus a built-in timer.</li><li>An AI judge scores each PI against a rubric, flags the ones you missed, and gives feedback on structure, 21st-century skills, and your close.</li><li>Score history shows your progress over time. A chapter plan with an advisor dashboard is planned for advisors coordinating many students.</li></ul>
+<p><b>Planned pricing: Free for 3 roleplays a week. $6/month for unlimited practice and progress tracking. $99/year chapter license with an advisor dashboard. Pricing may change before launch, and joining the waitlist doesn&#x27;t commit you to anything.</b> · launching soon</p>
+<form id="f"><input type="email" name="email" placeholder="you@email.com" required><button>Join the waitlist</button></form>
+<small id="m"></small></main>
+<script>
+const API="https://jarvis-core.tailaa9655.ts.net/api/public";fetch(API+"/hit/roleplayrep",{method:"POST"}).catch(()=>{});
+document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const email=new FormData(ev.target).get("email");
+try{await fetch(API+"/waitlist/roleplayrep",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({email})});document.getElementById("m").textContent="You're on the list.";}
+catch(e){document.getElementById("m").textContent="Try again later.";}};
+</script></body></html>
